@@ -5,6 +5,5 @@
     <string name="title_activity_main">Tree Fixer</string>
     <string name="package_name">jp.techgym.tree</string>
     <string name="custom_url_scheme">jp.techgym.tree</string>
-    <!-- AdMob のアプリ ID。いまは Google 公式のテスト用。AdMob でアプリを作ったら本番の ID に差し替える -->
-    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="admob_app_id">ca-app-pub-6411535997477460~4359549699</string>
 </resources>

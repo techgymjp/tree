@@ -42,7 +42,7 @@ Web 版には出ません。
 | 全画面 | ステージを選んで始めるとき、「もう一度」「次へ」、一時停止からの再開、遊び方・一時停止・結果からトップへ戻るとき(毎回) |
 | リワード | 時間切れのとき、見ると同じ盤面のまま +30秒(1プレイ3回まで)。使うと星は1つになり、回数が結果とシェア文に出る |
 
-- 本番の広告ユニット ID は `ads.js` の `UNITS.android.production`、アプリ ID は `android/app/src/main/res/values/strings.xml` の `admob_app_id`。**どちらも未設定**(アプリ ID は Google のテスト用、広告ユニットは空なので本番ビルドでは広告が出ない)
+- 本番の広告ユニット ID は `ads.js` の `UNITS.android.production`、アプリ ID は `android/app/src/main/res/values/strings.xml` の `admob_app_id`。全画面とリワードの広告ユニットは**未設定**(ID が空の種類は本番ビルドで出ない)
 - 動作確認用 APK はテスト広告、Google Play 用の AAB は本番の広告
 
 ### ビルド

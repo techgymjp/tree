@@ -9,8 +9,12 @@ window.Ads = (() => {
         rewarded: 'ca-app-pub-3940256099942544/5224354917',
         banner: 'ca-app-pub-3940256099942544/6300978111',
       },
-      // 本番の広告ユニット。AdMob で作ったら ID を入れる。空の種類は本番ビルドでは出さない
-      production: { interstitial: '', rewarded: '', banner: '' },
+      // 本番の広告ユニット(AdMob の「クリスマスツリー大修理」Android)。空の種類は本番ビルドでは出さない
+      production: {
+        interstitial: '',
+        rewarded: '',
+        banner: 'ca-app-pub-6411535997477460/1869117729',
+      },
     },
   };
   const RETRY_MS = 20000;      // 読み込みに失敗したら少し待って再挑戦する
