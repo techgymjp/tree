@@ -1,0 +1,66 @@
+Noel Ağacı: Işık Bulmacası
+Dolaşmış ışıkları çöz, 3D yılbaşı ağacını aydınlat. Zekâ ve mantık oyunu
+
+Kutuyu açıyorsun ve ışıklar koca bir düğüm olmuş. Ağacı zamanında tamir edebilecek misin?
+
+Noel Ağacını Tamir Et!, dolaşmış ışık kablolarını çözdüğün 3D bir bulmaca oyunudur. Ampulleri kancadan kancaya sürükle, hiçbir kablo kesişmesin. Kurtardığın her ışık dizisi hemen yanar ve dalları kendi rengine boyar. Hepsini yaktığında ağaç süsler ve hediyelerle dolar.
+
+İp ve düğüm çözme oyunlarının mantığı, yılbaşı ağacı süslemenin neşesiyle buluşuyor; üstelik tek parmakla. Evde sakin bir kış akşamı için de otobüste kısa bir beyin jimnastiği için de ideal.
+
+■ NASIL OYNANIR
+1. Bir ampulü başka bir kancaya sürükle
+2. Başka bir ampulün üstüne bırakırsan ikisi yer değiştirir
+3. Bir dizi, onu kesen kablo kalmayınca yanar
+4. Süre bitmeden bütün dizileri yak
+Her kesişme işaretlenir; düğümün nerede olduğunu hep görürsün.
+
+■ DÜŞÜNDÜREN ENGELLER
+• Altın halkalar: Bu ampuller oynamaz, planını onlara göre yap
+• Donmuş ampuller: Buzu kırmak için 3 kez dokun
+• Yaramaz sincap: Ampullerinin yerini değiştirmek ister. Ondan önce davranıp dokun, 5 saniye kazan
+3 dizide 11 ampulle başlarsın. Son bölümde 5 dizide 23 ampul vardır. Kurallar basit kalır, bulmacalar giderek zorlaşır.
+
+■ SEKİZ FARKLI KIŞ MANZARASI
+• Ev: Şöminesi yanan bir oturma odası
+• Fırın: Taze ekmeklerle dolu raflar
+• Okul: Kara tahtada bir kardan adam
+• Çarşı: Kar altında ışıl ışıl vitrinler
+• İstasyon: Tuğla bina ve bir tren
+• Liman: Kış denizinin kıyısında bir deniz feneri
+• Lunapark: Dönme dolap ve atlıkarınca
+• Kasaba meydanı: Gece kurulan yılbaşı pazarı
+
+■ ÇEVİREBİLDİĞİN 3D AĞAÇ
+İğne yapraklar, dallardaki kar ve ışığı yansıtan cam küreler: Ağacın tamamı üç boyutlu olarak modellendi. Çevirmek için boş bir alanı sürükle. Her dizi yandığında yeni süsler belirir ve karanlık ağaç yavaş yavaş canlanır.
+
+■ SEVİLEN NOEL ŞARKILARI
+Jingle Bells, Silent Night ve We Wish You a Merry Christmas, müzik kutusu gibi yumuşak bir tınıyla çalar. Sessizlik mi istiyorsun? Duraklatma ekranından sesi kapatabilirsin.
+
+■ YILDIZLAR VE SONSUZ MOD
+Ne kadar çok süre kalırsa o kadar çok yıldız kazanırsın; her bölümde en fazla üç. Sekiz ağacın hepsini tamir edince Sonsuz mod açılır. Burada süre her ağaçta biraz daha kısalır. Dizilim her seferinde değişir, yani ezberlenecek bir çözüm yoktur.
+
+■ DAHA HIZLI ÇÖZMEK İÇİN İPUÇLARI
+• Önce altın halkalara bak, son şekil hakkında fikir verirler
+• En kısa diziyi önce çöz, yer açılsın
+• Boş kancaları geçici durak olarak kullan
+• Ampule ihtiyacın olmadan önce buzunu kır
+• Takıldın mı? İpucu bir ampulü doğru yere koyar ama 10 saniye götürür
+
+■ BUNLARI SEVİYORSAN TAM SANA GÖRE
+• İp, düğüm, kablo ve çizgi bulmacaları
+• Yılbaşı oyunları ve ağaç süsleme
+• Birkaç dakikada biten mantık oyunları
+• Ailece oynanacak mevsim oyunları
+• Yolculukta ve beklerken oynanacak internetsiz oyunlar
+
+■ SIK SORULAN SORULAR
+İnternetsiz oynanır mı?
+Evet. Yalnızca reklamlar ve paylaşma için bağlantı gerekir.
+Süre biterse ne olur?
+Reklam izleyerek aynı dizilimde 30 saniye daha kazanırsın; oyun başına en fazla 3 kez. Bu durumda bir yıldız alırsın.
+Hesap açmam gerekiyor mu?
+Hayır. Oyunu aç ve başla. İlerlemen cihazında saklanır.
+Hangi diller var?
+Türkçe, İngilizce, Almanca ve Arapça dahil yirmi dil. Dili giriş ekranından istediğin zaman değiştirebilirsin.
+
+Hepimiz biliriz: Geçen yılın ışıkları kutudan hep dolaşmış çıkar. Burada o küçük uğraş, işin en eğlenceli yanına dönüşüyor. Bir ampul al. Bütün kasaba ağaçlarının parlamasını bekliyor.
