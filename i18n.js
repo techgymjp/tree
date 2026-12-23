@@ -29,6 +29,7 @@ const LANGS = {
     h6: "何もない所をドラッグすると、ツリーを回せます。",
     msg: "クリスマスツリーを修理したよ!",
     h7: "残り時間が多いほど、もらえる星が増えます。",
+    gain: "+5秒",
     // アプリ版の広告まわり
     cont: "広告を見て +30秒",
     quit: "結果を見る",
@@ -66,6 +67,7 @@ const LANGS = {
     h6: "Drag an empty area to turn the tree.",
     msg: "I fixed the Christmas tree!",
     h7: "The more time left, the more stars you earn.",
+    gain: "+5 s",
     // アプリ版の広告まわり
     cont: "Watch an ad for +30 s",
     quit: "See result",
@@ -103,6 +105,7 @@ const LANGS = {
     h6: "Arrastra una zona vacía para girar el árbol.",
     msg: "¡He arreglado el árbol de Navidad!",
     h7: "Cuanto más tiempo te quede, más estrellas ganas.",
+    gain: "+5 s",
     // アプリ版の広告まわり
     cont: "Ver un anuncio: +30 s",
     quit: "Ver resultado",
@@ -140,6 +143,7 @@ const LANGS = {
     h6: "Arraste uma área vazia para girar a árvore.",
     msg: "Consertei a árvore de Natal!",
     h7: "Quanto mais tempo sobrar, mais estrelas você ganha.",
+    gain: "+5 s",
     // アプリ版の広告まわり
     cont: "Ver um anúncio: +30 s",
     quit: "Ver resultado",
@@ -177,6 +181,7 @@ const LANGS = {
     h6: "Ziehe an einer freien Stelle, um den Baum zu drehen.",
     msg: "Ich habe den Weihnachtsbaum repariert!",
     h7: "Je mehr Zeit übrig ist, desto mehr Sterne gibt es.",
+    gain: "+5 s",
     // アプリ版の広告まわり
     cont: "Werbung ansehen: +30 s",
     quit: "Zum Ergebnis",
@@ -214,6 +219,7 @@ const LANGS = {
     h6: "Fais glisser une zone vide pour faire tourner le sapin.",
     msg: "J’ai réparé le sapin de Noël !",
     h7: "Plus il reste de temps, plus tu gagnes d’étoiles.",
+    gain: "+5 s",
     // アプリ版の広告まわり
     cont: "Voir une pub : +30 s",
     quit: "Voir le résultat",
@@ -251,6 +257,7 @@ const LANGS = {
     h6: "Trascina un’area vuota per girare l’albero.",
     msg: "Ho riparato l’albero di Natale!",
     h7: "Più tempo resta, più stelle ottieni.",
+    gain: "+5 s",
     // アプリ版の広告まわり
     cont: "Annuncio per +30 s",
     quit: "Vedi risultato",
@@ -288,6 +295,7 @@ const LANGS = {
     h6: "빈 곳을 드래그하면 트리를 돌릴 수 있습니다.",
     msg: "크리스마스트리를 고쳤어요!",
     h7: "남은 시간이 많을수록 별을 더 많이 받습니다.",
+    gain: "+5초",
     // アプリ版の広告まわり
     cont: "광고 보고 +30초",
     quit: "결과 보기",
@@ -325,6 +333,7 @@ const LANGS = {
     h6: "拖曳空白處可以轉動聖誕樹。",
     msg: "我把聖誕樹修好了!",
     h7: "剩餘時間越多,獲得的星星越多。",
+    gain: "+5 秒",
     // アプリ版の広告まわり
     cont: "看廣告 +30 秒",
     quit: "查看結果",
@@ -362,6 +371,7 @@ const LANGS = {
     h6: "Seret area kosong untuk memutar pohon.",
     msg: "Aku sudah memperbaiki pohon Natal!",
     h7: "Makin banyak sisa waktu, makin banyak bintang.",
+    gain: "+5 dtk",
     // アプリ版の広告まわり
     cont: "Tonton iklan: +30 dtk",
     quit: "Lihat hasil",
@@ -399,6 +409,7 @@ const LANGS = {
     h6: "Потяните за пустое место, чтобы повернуть ёлку.",
     msg: "Я починил(а) ёлку!",
     h7: "Чем больше времени осталось, тем больше звёзд.",
+    gain: "+5 с",
     // アプリ版の広告まわり
     cont: "Реклама: +30 с",
     quit: "К результату",
@@ -436,6 +447,7 @@ const LANGS = {
     h6: "Kéo vào chỗ trống để xoay cây thông.",
     msg: "Mình đã sửa xong cây thông Noel!",
     h7: "Còn càng nhiều thời gian, bạn càng được nhiều sao.",
+    gain: "+5 giây",
     // アプリ版の広告まわり
     cont: "Xem quảng cáo: +30 giây",
     quit: "Xem kết quả",
@@ -473,6 +485,7 @@ const LANGS = {
     h6: "Ağacı döndürmek için boş bir yeri sürükle.",
     msg: "Noel ağacını tamir ettim!",
     h7: "Ne kadar çok süre kalırsa o kadar çok yıldız kazanırsın.",
+    gain: "+5 sn",
     // アプリ版の広告まわり
     cont: "Reklam izle: +30 sn",
     quit: "Sonucu gör",
@@ -510,6 +523,7 @@ const LANGS = {
     h6: "ลากบริเวณที่ว่างเพื่อหมุนต้นไม้",
     msg: "ฉันซ่อมต้นคริสต์มาสเสร็จแล้ว!",
     h7: "ยิ่งเหลือเวลามาก ยิ่งได้ดาวมาก",
+    gain: "+5 วินาที",
     // アプリ版の広告まわり
     cont: "ดูโฆษณา +30 วินาที",
     quit: "ดูผลลัพธ์",
@@ -548,6 +562,7 @@ const LANGS = {
     h6: "اسحب مساحة فارغة لتدوير الشجرة.",
     msg: "لقد أصلحتُ شجرة عيد الميلاد!",
     h7: "كلما بقي وقت أكثر، حصلت على نجوم أكثر.",
+    gain: "‎+5 ثوانٍ",
     // アプリ版の広告まわり
     cont: "شاهد إعلانًا: ‎+30 ثانية",
     quit: "عرض النتيجة",
@@ -585,6 +600,7 @@ const LANGS = {
     h6: "पेड़ को घुमाने के लिए खाली जगह पर खींचें।",
     msg: "मैंने क्रिसमस ट्री ठीक कर दिया!",
     h7: "जितना ज़्यादा समय बचेगा, उतने ज़्यादा सितारे मिलेंगे।",
+    gain: "+5 सेकंड",
     // アプリ版の広告まわり
     cont: "विज्ञापन देखें: +30 सेकंड",
     quit: "नतीजा देखें",
@@ -622,6 +638,7 @@ const LANGS = {
     h6: "গাছ ঘোরাতে ফাঁকা জায়গায় টানুন।",
     msg: "আমি ক্রিসমাস ট্রি সারিয়ে ফেলেছি!",
     h7: "যত বেশি সময় বাকি থাকবে, তত বেশি তারা পাবেন।",
+    gain: "+৫ সেকেন্ড",
     // アプリ版の広告まわり
     cont: "বিজ্ঞাপন দেখুন: +৩০ সেকেন্ড",
     quit: "ফলাফল দেখুন",
@@ -660,6 +677,7 @@ const LANGS = {
     h6: "درخت گھمانے کے لیے خالی جگہ پر گھسیٹیں۔",
     msg: "میں نے کرسمس ٹری ٹھیک کر دیا!",
     h7: "جتنا زیادہ وقت بچے گا، اتنے زیادہ ستارے ملیں گے۔",
+    gain: "‎+5 سیکنڈ",
     // アプリ版の広告まわり
     cont: "اشتہار دیکھیں: ‎+30 سیکنڈ",
     quit: "نتیجہ دیکھیں",
@@ -697,6 +715,7 @@ const LANGS = {
     h6: "Buruta sehemu tupu ili kuzungusha mti.",
     msg: "Nimetengeneza mti wa Krismasi!",
     h7: "Muda mwingi ukibaki, unapata nyota nyingi zaidi.",
+    gain: "+sek 5",
     // アプリ版の広告まわり
     cont: "Tazama tangazo: +sek 30",
     quit: "Ona matokeo",
@@ -734,6 +753,7 @@ const LANGS = {
     h6: "மரத்தைச் சுழற்ற காலியான இடத்தை இழுக்கவும்.",
     msg: "கிறிஸ்துமஸ் மரத்தைச் சரிசெய்துவிட்டேன்!",
     h7: "மீதமுள்ள நேரம் அதிகமானால் அதிக நட்சத்திரங்கள் கிடைக்கும்.",
+    gain: "+5 வி.",
     // アプリ版の広告まわり
     cont: "விளம்பரம் பார்த்து +30 வி.",
     quit: "முடிவைப் பார்",

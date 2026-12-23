@@ -344,7 +344,7 @@ function begin(i, keep) {
   removeSq(); drag = null; autoSpin = false;
   G = build(cfg); setPlace(spot); setYaw(0); buildView();
   G.nodes.forEach((n, k) => { n.t = n.hook.p; });
-  $('stname').textContent = label();
+  $('stname').innerHTML = i < STAGES.length ? `<span>${L.stage.replace('{n}', i + 1)}</span> <span>${L.places.split('|')[i]}</span>` : label();
   show('hud'); layout(); check(true); G.strings.forEach((_, k) => updateCord(k)); tickClock(true);
   Sound.music(i % 2 ? 'wish' : 'jingle');
 }
@@ -512,6 +512,7 @@ function drawSnow(dt) {
 /* ---------- 画面 ---------- */
 function show(s) {
   screen = s;
+  $('gain').classList.remove('on'); $('toast').classList.remove('on'); // 前の画面の知らせを残さない
   for (const id of ['title', 'stages', 'how', 'pause', 'cont', 'result']) $(id).hidden = id !== s;
   $('hud').hidden = s !== 'hud';
   document.body.classList.toggle('paused', s === 'pause');
@@ -532,6 +533,8 @@ function pause() { if (!playing()) return; if (drag) drop(true); show('pause'); 
 function resume() { show('hud'); Sound.music(idx % 2 ? 'wish' : 'jingle'); }
 function soundLabel() { $('snd').textContent = L.snd + ': ' + (Sound.on ? 'ON' : 'OFF'); $('snd').setAttribute('aria-pressed', Sound.on); }
 let toastT;
+let gainT;
+function gain() { const e = $('gain'); e.textContent = L.gain; e.classList.add('on'); clearTimeout(gainT); gainT = setTimeout(() => e.classList.remove('on'), 1500); } // 増えた秒数を時計のそばに出す
 function toast(s) { const e = $('toast'); e.textContent = s; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 1300); }
 
 // 遊び方の挿絵
@@ -613,7 +616,7 @@ glc.addEventListener('pointerdown', e => {
   if (drag || turning || !e.isPrimary) return;
   e.preventDefault(); try { glc.setPointerCapture(e.pointerId); } catch (x) {}
   if (playing()) {
-    if (G.sq) { const p = toScreen(G.sq.n.g.position); if (Math.hypot(p.x - e.clientX, p.y - e.clientY) < unit * .55 + 8) { removeSq(); G.sqAt = G.cfg.sq; G.left += 5; Sound.play('chase'); toast('+5'); tickClock(true); return; } }
+    if (G.sq) { const p = toScreen(G.sq.n.g.position); if (Math.hypot(p.x - e.clientX, p.y - e.clientY) < unit * .55 + 8) { removeSq(); G.sqAt = G.cfg.sq; G.left += 5; Sound.play('chase'); gain(); tickClock(true); return; } }
     const n = near(G.nodes, n => n.g.position, e, Math.max(26, unit * .5));
     if (n) {
       if (n.ice) { n.ice--; Sound.play('ice'); badge(n); return; }
