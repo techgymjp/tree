@@ -44,7 +44,7 @@ Makin banyak sisa waktu, makin banyak bintang, sampai tiga per level. Perbaiki k
 • Selesaikan rangkaian terpendek dulu agar ruang lebih lega
 • Pakai kait kosong sebagai tempat sementara
 • Pecahkan es sebelum lampunya dibutuhkan
-• Buntu? Petunjuk menaruh satu lampu di tempat yang benar, tetapi waktu berkurang 10 detik
+• Buntu? Petunjuk menaruh satu lampu di tempat yang benar, tetapi waktu berkurang 10 detik. Maksimal 3 kali per permainan
 
 ■ COCOK UNTUK KAMU YANG SUKA
 • Puzzle tali, simpul, kabel, dan garis

@@ -44,7 +44,7 @@ The more time left, the more stars you earn, up to three per stage. Fix all eigh
 • Clear the shortest string first to free up space
 • Use empty hooks as parking spots
 • Break the ice before you need the bulb
-• Stuck? A hint puts one bulb in the right place but costs 10 seconds
+• Stuck? A hint puts one bulb in the right place but costs 10 seconds. You get 3 per play
 
 ■ MADE FOR YOU IF YOU LIKE
 • Untangle, rope, knot and line puzzles

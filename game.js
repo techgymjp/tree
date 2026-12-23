@@ -367,9 +367,11 @@ function moveTo(n, h) { // 置いた先に電球があれば入れ替える
   n.hook = h; n.t = h.p; moving.add(n);
 }
 const moving = new Set();
+const HINT_MAX = 3; // 1プレイの上限。連打だけで解けないようにする
+const canHint = () => G.left > 10 && (G.hints || 0) < HINT_MAX;
 const locked = n => n.pin || n.ice > 0;
 function hint() {
-  if (!playing() || G.left <= 10) return;
+  if (!playing() || !canHint()) return;
   drop(true);
   // いちばん交差が減る電球を、正解の場所へ
   let best = null, score = 1e9;
@@ -383,7 +385,7 @@ function hint() {
     if (c < score) { score = c; best = n; }
   }
   if (!best) return;
-  removeSq(); G.left -= 10; best.ice = 0; moveTo(best, best.home); best.pin = true; badge(best);
+  removeSq(); G.hints = (G.hints || 0) + 1; G.left -= 10; best.ice = 0; moveTo(best, best.home); best.pin = true; badge(best);
   Sound.play('hint'); tickClock(true); check();
 }
 let shown = -1;
@@ -393,7 +395,7 @@ function tickClock(force) {
   if (s === shown && !force) return;
   shown = s; $('clock').textContent = fmt(s);
   $('clock').classList.toggle('low', s <= 15);
-  $('hintb').disabled = G.left <= 10;
+  $('hintb').disabled = !canHint(); $('hintn').textContent = '×' + (HINT_MAX - (G.hints || 0));
 }
 function spawnSq() {
   const pool = G.nodes.filter(n => !locked(n) && !(drag && drag.n === n));

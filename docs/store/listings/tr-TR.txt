@@ -44,7 +44,7 @@ Ne kadar çok süre kalırsa o kadar çok yıldız kazanırsın; her bölümde e
 • En kısa diziyi önce çöz, yer açılsın
 • Boş kancaları geçici durak olarak kullan
 • Ampule ihtiyacın olmadan önce buzunu kır
-• Takıldın mı? İpucu bir ampulü doğru yere koyar ama 10 saniye götürür
+• Takıldın mı? İpucu bir ampulü doğru yere koyar ama 10 saniye götürür. Oyun başına 3 hakkın var
 
 ■ BUNLARI SEVİYORSAN TAM SANA GÖRE
 • İp, düğüm, kablo ve çizgi bulmacaları
