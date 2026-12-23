@@ -11,7 +11,7 @@ window.Ads = (() => {
       },
       // 本番の広告ユニット(AdMob の「クリスマスツリー大修理」Android)。空の種類は本番ビルドでは出さない
       production: {
-        interstitial: '',
+        interstitial: 'ca-app-pub-6411535997477460/7778910794',
         rewarded: '',
         banner: 'ca-app-pub-6411535997477460/1869117729',
       },
