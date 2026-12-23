@@ -15,14 +15,14 @@ button:disabled{cursor:default}
 :focus-visible{outline:3px solid #ffe07a;outline-offset:2px}
 svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #sq svg{stroke:none}
-.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));overflow-y:auto}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom) + var(--banner-h,0px));overflow-y:auto}
 .dim{background:rgba(5,10,22,.62)}
 .solid{background:#14233c}
 .grow{flex:1}
-#title,#result{pointer-events:none}
-#title>*,#result>*{pointer-events:auto}
+#title,#result,#cont{pointer-events:none}
+#title>*,#result>*,#cont>*{pointer-events:auto}
 #title h1,#title .grow{pointer-events:none}
-#result .panel{margin:auto auto 0;gap:10px;padding:14px 18px 18px;width:min(400px,100%)}
+#result .panel,#cont .panel{margin:auto auto 0;gap:10px;padding:14px 18px 18px;width:min(400px,100%)}
 #result .panel button{min-height:46px}
 #langbox{align-self:flex-end;display:flex;align-items:center;gap:6px;padding-inline:12px 4px;background:#0b1526;border-radius:12px}
 #langbox svg{width:20px;height:20px;flex:none}
@@ -84,7 +84,12 @@ dt{font-weight:700}
  [dir=rtl] #hintb{right:auto;left:16px}
  h1{font-size:28px;margin-top:-38px}
  .btns{display:flex;width:auto}
- #result .panel{margin:auto 0 auto auto;width:300px}
+ #result .panel,#cont .panel{margin:auto 0 auto auto;width:300px}
 }
 @media(prefers-reduced-motion:reduce){#sq,#stars svg.on{animation:none!important}#burst{display:none}}
 #wait{position:fixed;inset:0;display:grid;place-items:center;background:#0b1526;font-size:28px;font-weight:900;z-index:9}
+#appfoot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 16px;margin-top:12px;font-size:13px;text-shadow:0 1px 3px #000}
+#appfoot a,#appfoot button{color:inherit;min-height:44px;display:flex;align-items:center;padding:0 4px;background:none;box-shadow:none;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+#appfoot [hidden]{display:none}
+#contb{position:relative;overflow:hidden}
+#contb i{position:absolute;inset:auto 0 0;height:6px;background:#ffdf5c;transform-origin:left;animation:drain 8s linear forwards}

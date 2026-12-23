@@ -4,7 +4,9 @@ import { createPlace } from './scenes.js?v=2';
 
 const $ = id => document.getElementById(id);
 // スマホは描画を軽くする(降雪なし・解像度を抑える)。PC操作の説明も出さない。
-const MOBILE = matchMedia('(hover:none) and (pointer:coarse)').matches;
+const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); // Androidアプリで動いているか
+const plugin = n => (NATIVE && window.Capacitor.Plugins ? window.Capacitor.Plugins[n] : null);
+const MOBILE = NATIVE || matchMedia('(hover:none) and (pointer:coarse)').matches;
 const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.documentElement.classList.toggle('mobile', MOBILE);
 
@@ -37,6 +39,7 @@ function setLang(c) {
   $('lang').value = c;
   $('playtxt').textContent = ready ? L.play : L.loading;
   $('pauseb').setAttribute('aria-label', L.pause);
+  $('privacy').href = 'https://techgym.jp/privacy-policy' + (c === 'ja' ? '/' : '-en/');
   soundLabel(); buildRules();
 }
 const plainTitle = () => L.title.replace('\n', /^(ja|zh)/.test(lang) ? '' : ' ');
@@ -439,7 +442,7 @@ function frame(now) {
 function win() {
   if (G.over) return;
   G.over = true; removeSq(); drag = null; V3.aim.visible = false;
-  const g = G, q = G.left / G.cfg.t, n = q > .5 ? 3 : q > .25 ? 2 : 1;
+  const g = G, q = G.left / G.cfg.t, n = g.more ? 1 : q > .5 ? 3 : q > .25 ? 2 : 1; // 時間を足したら星は1つ
   if (idx < STAGES.length) { store.d.stars[idx] = Math.max(store.d.stars[idx] || 0, n); store.save(); }
   Sound.stopMusic();
   const lights = litSpots();
@@ -451,12 +454,32 @@ function win() {
   }, 450);
   setTimeout(() => { if (G === g) finish(n); }, 2600);
 }
-function lose() { if (drag) drop(true); G.over = true; G.left = 0; treeDirty = true; removeSq(); Sound.stopMusic(); Sound.play('fail'); const g = G; setTimeout(() => { if (G === g) finish(0); }, 700); }
+function lose() { if (drag) drop(true); G.over = true; G.left = 0; treeDirty = true; removeSq(); Sound.stopMusic(); Sound.play('fail'); const g = G; canExtend() ? setTimeout(() => { if (G === g && screen === 'hud') offerTime(g); }, 2200) : setTimeout(() => { if (G === g) finish(0); }, 700); }
+// 時間切れのとき、アプリ版では広告を見ると同じ盤面のまま30秒足せる(1プレイ3回まで)
+const MORE_MAX = 3;
+let offerT;
+const canExtend = () => Ads.canReward && (G.more || 0) < MORE_MAX;
+function offerTime(g) {
+  show('cont');
+  offerT = setTimeout(() => { if (G === g && screen === 'cont') finish(0); }, 8000);
+}
+async function extend() {
+  if (adBusy || screen !== 'cont') return;
+  clearTimeout(offerT); const g = G;
+  adBusy = true; curtain(true);
+  const r = await Ads.showRewarded();
+  adBusy = false; curtain(false);
+  if (G !== g) return;
+  if (r !== 'rewarded') { finish(0); if (r === 'unavailable') toast(L.noad); return; }
+  g.more = (g.more || 0) + 1; g.over = false; g.left = 30; g.sqAt = g.cfg.sq;
+  treeDirty = true; last = performance.now(); tickClock(true); resume();
+}
+function giveUp() { if (adBusy || screen !== 'cont') return; clearTimeout(offerT); finish(0); }
 let result = null;
 function finish(n) {
-  result = { n, label: label(), time: fmt(G.used) };
+  result = { n, label: label(), time: fmt(G.used), more: G.more ? L.more.replace('{n}', G.more) : '' };
   $('rttl').textContent = n ? L.clear : L.fail;
-  $('rst').textContent = result.label;
+  $('rst').textContent = result.label + (result.more ? ' · ' + result.more : '');
   $('stars').hidden = $('rtime').hidden = !n;
   $('rtime').textContent = result.time;
   $('stars').innerHTML = [1, 2, 3].map(i => `<svg viewBox="0 0 24 24" class="${i <= n ? 'on' : ''}" style="animation-delay:${i * .15}s"><path stroke-linejoin="round" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6l-6.200 3.500 1.400-7L2 9.300l7-.800z"/></svg>`).join('');
@@ -489,9 +512,10 @@ function drawSnow(dt) {
 /* ---------- 画面 ---------- */
 function show(s) {
   screen = s;
-  for (const id of ['title', 'stages', 'how', 'pause', 'result']) $(id).hidden = id !== s;
+  for (const id of ['title', 'stages', 'how', 'pause', 'cont', 'result']) $(id).hidden = id !== s;
   $('hud').hidden = s !== 'hud';
   document.body.classList.toggle('paused', s === 'pause');
+  Ads.setBanner(['title', 'how', 'pause', 'result'].includes(s)); // プレイ中とステージ選択では出さない
 }
 function goTitle() {
   removeSq(); clearView(); moving.clear(); G = null;
@@ -538,9 +562,21 @@ function buildRules() {
   $('keys').innerHTML = MOBILE ? '' : [['H', L.hint], ['P', L.pause]].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
 }
 
+/* ---------- アプリ版の広告 ---------- */
+let adBusy = false, fromPlay = false;
+const curtain = on => { $('wait').textContent = ''; $('wait').hidden = !on; };
+// 全画面広告を出してから次へ進む。Web版と、読み込めないときは、そのまま進む
+async function withAd(next) {
+  if (adBusy) return;
+  if (Ads.available) { adBusy = true; curtain(true); Ads.setBanner(false); await Ads.showInterstitial(3000); adBusy = false; curtain(false); last = performance.now(); }
+  next();
+}
+Ads.onSpace = () => { if (screen === 'title' || screen === 'result') layout(); };
+
 async function share() {
-  const r = result, text = r.n ? `${L.msg} ${r.label} ${'★'.repeat(r.n)}${'☆'.repeat(3 - r.n)} ${r.time}` : `${plainTitle()} ${r.label}`;
-  const url = location.origin + location.pathname + '?lang=' + lang;
+  const r = result, more = r.more ? ' (' + r.more + ')' : '', text = r.n ? `${L.msg} ${r.label} ${'★'.repeat(r.n)}${'☆'.repeat(3 - r.n)} ${r.time}${more}` : `${plainTitle()} ${r.label}${more}`;
+  const url = (NATIVE ? 'https://techgymjp.github.io/tree/' : location.origin + location.pathname) + '?lang=' + lang;
+  if (plugin('Share')) { try { await plugin('Share').share({ title: plainTitle(), text, url }); } catch (e) {} return; } // 閉じただけでも例外になる
   if (navigator.share && MOBILE) {
     try { await navigator.share({ title: plainTitle(), text, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
@@ -600,21 +636,27 @@ glc.addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('keydown', e => {
   Sound.unlock(); const k = e.key.toLowerCase();
   if (e.repeat) return;
-  if (screen === 'pause' && (k === 'escape' || k === 'p')) resume();
+  if (screen === 'pause' && (k === 'escape' || k === 'p')) unpause();
   else if (k === 'h') hint();
   else if (k === 'p' || k === 'escape') pause();
 });
-$('play').onclick = goStages;
+$('play').onclick = () => { fromPlay = false; goStages(); };
 $('howb').onclick = () => { autoSpin = false; show('how'); };
 // 背景づくりの間、固まって見えないよう幕を出す
 function enter(i, keep) { $('wait').hidden = false; $('wait').textContent = i < STAGES.length ? L.places.split('|')[i] : L.endless; requestAnimationFrame(() => setTimeout(() => { begin(i, keep); render(); last = performance.now(); $('wait').hidden = true; }, 20)); }
-$('list').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) enter(+b.dataset.i); };
-document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { if (placeId === 7) return goTitle(); $('wait').textContent = ''; $('wait').hidden = false; requestAnimationFrame(() => setTimeout(() => { goTitle(); $('wait').hidden = true; }, 20)); });
-document.querySelectorAll('.again').forEach(b => b.onclick = () => enter(idx));
-document.querySelectorAll('.tostages').forEach(b => b.onclick = goStages);
-$('next').onclick = () => { if (idx < STAGES.length) enter(idx + 1); else { streak++; enter(idx, true); } };
+$('list').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) withAd(() => enter(+b.dataset.i)); };
+function toTitle() { if (placeId === 7) return goTitle(); $('wait').textContent = ''; $('wait').hidden = false; requestAnimationFrame(() => setTimeout(() => { goTitle(); $('wait').hidden = true; }, 20)); }
+// 遊び方・プレイのあとからトップへ戻るときは広告を挟む。トップから開いたステージ選択をそのまま閉じるときは出さない
+const back = () => (screen === 'how' || fromPlay ? withAd(toTitle) : toTitle());
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = back);
+document.querySelectorAll('.again').forEach(b => b.onclick = () => withAd(() => enter(idx)));
+document.querySelectorAll('.tostages').forEach(b => b.onclick = () => { fromPlay = true; goStages(); });
+$('next').onclick = () => withAd(() => { if (idx < STAGES.length) enter(idx + 1); else { streak++; enter(idx, true); } });
 $('pauseb').onclick = pause;
-$('resume').onclick = resume;
+const unpause = () => withAd(resume);
+$('resume').onclick = unpause;
+$('contb').onclick = extend;
+$('quitb').onclick = giveUp;
 $('hintb').onclick = hint;
 $('share').onclick = share;
 $('snd').onclick = () => { Sound.on = !Sound.on; store.d.mute = !Sound.on; store.save(); soundLabel(); };
@@ -622,6 +664,22 @@ $('lang').onchange = e => { store.d.lang = e.target.value; store.save(); setLang
 addEventListener('resize', layout);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); Sound.suspend(); } else { last = performance.now(); treeDirty = true; Sound.unlock(); } });
 glc.addEventListener('webglcontextrestored', () => { treeDirty = true; });
+
+/* ---------- Androidアプリだけの処理 ---------- */
+if (NATIVE) {
+  $('ver').textContent = window.APP_VERSION || ''; $('appfoot').hidden = false;
+  $('adset').onclick = () => Ads.showPrivacyOptions();
+  Ads.initDone.then(() => { if (Ads.privacyOptionsRequired) { $('adset').hidden = false; if (screen === 'title') layout(); } });
+  // 戻るボタン: プレイ中は一時停止、一時停止中は再開、遊び方とステージ選択はトップへ、トップと結果画面ではアプリを閉じる
+  plugin('App')?.addListener('backButton', () => {
+    if (adBusy || !$('wait').hidden) return;
+    if (screen === 'hud') pause();
+    else if (screen === 'pause') unpause();
+    else if (screen === 'cont') giveUp();
+    else if (screen === 'how' || screen === 'stages') back();
+    else plugin('App').exitApp();
+  });
+}
 
 /* ---------- 起動 ---------- */
 $('lang').innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
@@ -632,5 +690,5 @@ requestAnimationFrame(t => { last = t; frame(t); });
 Sound.load(p => $('load').style.transform = `scaleX(${p})`).catch(() => {}).then(() => {
   ready = true; $('play').disabled = false; $('playtxt').textContent = L.play;
 });
-// 自動テスト用(#test を付けたときだけ)
-if (location.hash === '#test') window.game = { get G() { return G; }, get screen() { return screen; }, begin, setPlace, layout, toScreen, get place() { return place; }, camera, THREE, crossings, STAGES, spawnSq, build, renderer };
+// 自動テスト用(#test を付けたときだけ。アプリには入れない) @web-only
+if (location.hash === '#test') window.game = { get G() { return G; }, get screen() { return screen; }, begin, setPlace, layout, toScreen, get place() { return place; }, camera, THREE, crossings, STAGES, spawnSq, build, renderer }; // @web-only

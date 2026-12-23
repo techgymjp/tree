@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- アプリ名(ホーム画面)。既定は英語、各言語は values-<言語>/strings.xml -->
+    <string name="app_name">Tree Fixer</string>
+    <string name="title_activity_main">Tree Fixer</string>
+    <string name="package_name">jp.techgym.tree</string>
+    <string name="custom_url_scheme">jp.techgym.tree</string>
+    <!-- AdMob のアプリ ID。いまは Google 公式のテスト用。AdMob でアプリを作ったら本番の ID に差し替える -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+</resources>

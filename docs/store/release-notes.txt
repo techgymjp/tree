@@ -1,0 +1,14 @@
+<ja-JP>
+クリスマスツリー大修理、配信開始！
+・絡まった電飾をほどいて、3Dのクリスマスツリーを灯すパズルゲーム
+・場所の違う8つのステージと、エンドレスモード
+・凍った電球や、電球を入れ替えるリスに気をつけて
+・クリスマスの音楽、20言語対応
+</ja-JP>
+<en-US>
+Fix the Christmas Tree! is here!
+• Untangle the string lights and light up a 3D Christmas tree
+• 8 stages in different places, plus Endless mode
+• Watch out for frozen bulbs and a bulb-swapping squirrel
+• Christmas music, 20 languages
+</en-US>

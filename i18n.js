@@ -29,6 +29,13 @@ const LANGS = {
     h6: "何もない所をドラッグすると、ツリーを回せます。",
     msg: "クリスマスツリーを修理したよ!",
     h7: "残り時間が多いほど、もらえる星が増えます。",
+    // アプリ版の広告まわり
+    cont: "広告を見て +30秒",
+    quit: "結果を見る",
+    noad: "広告を読み込めませんでした",
+    more: "時間追加 {n}回",
+    privacy: "プライバシーポリシー",
+    adset: "広告の設定",
   },
   "en": {
     name: "English",
@@ -59,6 +66,13 @@ const LANGS = {
     h6: "Drag an empty area to turn the tree.",
     msg: "I fixed the Christmas tree!",
     h7: "The more time left, the more stars you earn.",
+    // アプリ版の広告まわり
+    cont: "Watch an ad for +30 s",
+    quit: "See result",
+    noad: "The ad could not be loaded",
+    more: "Extra time ×{n}",
+    privacy: "Privacy policy",
+    adset: "Ad settings",
   },
   "es": {
     name: "Español",
@@ -89,6 +103,13 @@ const LANGS = {
     h6: "Arrastra una zona vacía para girar el árbol.",
     msg: "¡He arreglado el árbol de Navidad!",
     h7: "Cuanto más tiempo te quede, más estrellas ganas.",
+    // アプリ版の広告まわり
+    cont: "Ver un anuncio: +30 s",
+    quit: "Ver resultado",
+    noad: "No se pudo cargar el anuncio",
+    more: "Tiempo extra ×{n}",
+    privacy: "Política de privacidad",
+    adset: "Ajustes de anuncios",
   },
   "pt": {
     name: "Português",
@@ -119,6 +140,13 @@ const LANGS = {
     h6: "Arraste uma área vazia para girar a árvore.",
     msg: "Consertei a árvore de Natal!",
     h7: "Quanto mais tempo sobrar, mais estrelas você ganha.",
+    // アプリ版の広告まわり
+    cont: "Ver um anúncio: +30 s",
+    quit: "Ver resultado",
+    noad: "Não foi possível carregar o anúncio",
+    more: "Tempo extra ×{n}",
+    privacy: "Política de privacidade",
+    adset: "Configurações de anúncios",
   },
   "de": {
     name: "Deutsch",
@@ -149,6 +177,13 @@ const LANGS = {
     h6: "Ziehe an einer freien Stelle, um den Baum zu drehen.",
     msg: "Ich habe den Weihnachtsbaum repariert!",
     h7: "Je mehr Zeit übrig ist, desto mehr Sterne gibt es.",
+    // アプリ版の広告まわり
+    cont: "Werbung ansehen: +30 s",
+    quit: "Zum Ergebnis",
+    noad: "Die Werbung konnte nicht geladen werden",
+    more: "Extrazeit ×{n}",
+    privacy: "Datenschutzerklärung",
+    adset: "Werbeeinstellungen",
   },
   "fr": {
     name: "Français",
@@ -179,6 +214,13 @@ const LANGS = {
     h6: "Fais glisser une zone vide pour faire tourner le sapin.",
     msg: "J’ai réparé le sapin de Noël !",
     h7: "Plus il reste de temps, plus tu gagnes d’étoiles.",
+    // アプリ版の広告まわり
+    cont: "Voir une pub : +30 s",
+    quit: "Voir le résultat",
+    noad: "Impossible de charger la publicité",
+    more: "Temps bonus ×{n}",
+    privacy: "Politique de confidentialité",
+    adset: "Réglages des publicités",
   },
   "it": {
     name: "Italiano",
@@ -209,6 +251,13 @@ const LANGS = {
     h6: "Trascina un’area vuota per girare l’albero.",
     msg: "Ho riparato l’albero di Natale!",
     h7: "Più tempo resta, più stelle ottieni.",
+    // アプリ版の広告まわり
+    cont: "Annuncio per +30 s",
+    quit: "Vedi risultato",
+    noad: "Impossibile caricare l’annuncio",
+    more: "Tempo extra ×{n}",
+    privacy: "Informativa sulla privacy",
+    adset: "Impostazioni annunci",
   },
   "ko": {
     name: "한국어",
@@ -239,6 +288,13 @@ const LANGS = {
     h6: "빈 곳을 드래그하면 트리를 돌릴 수 있습니다.",
     msg: "크리스마스트리를 고쳤어요!",
     h7: "남은 시간이 많을수록 별을 더 많이 받습니다.",
+    // アプリ版の広告まわり
+    cont: "광고 보고 +30초",
+    quit: "결과 보기",
+    noad: "광고를 불러오지 못했습니다",
+    more: "시간 추가 {n}회",
+    privacy: "개인정보처리방침",
+    adset: "광고 설정",
   },
   "zh-Hant": {
     name: "繁體中文",
@@ -269,6 +325,13 @@ const LANGS = {
     h6: "拖曳空白處可以轉動聖誕樹。",
     msg: "我把聖誕樹修好了!",
     h7: "剩餘時間越多,獲得的星星越多。",
+    // アプリ版の広告まわり
+    cont: "看廣告 +30 秒",
+    quit: "查看結果",
+    noad: "無法載入廣告",
+    more: "加時 {n} 次",
+    privacy: "隱私權政策",
+    adset: "廣告設定",
   },
   "id": {
     name: "Bahasa Indonesia",
@@ -299,6 +362,13 @@ const LANGS = {
     h6: "Seret area kosong untuk memutar pohon.",
     msg: "Aku sudah memperbaiki pohon Natal!",
     h7: "Makin banyak sisa waktu, makin banyak bintang.",
+    // アプリ版の広告まわり
+    cont: "Tonton iklan: +30 dtk",
+    quit: "Lihat hasil",
+    noad: "Iklan tidak dapat dimuat",
+    more: "Waktu tambahan ×{n}",
+    privacy: "Kebijakan privasi",
+    adset: "Setelan iklan",
   },
   "ru": {
     name: "Русский",
@@ -329,6 +399,13 @@ const LANGS = {
     h6: "Потяните за пустое место, чтобы повернуть ёлку.",
     msg: "Я починил(а) ёлку!",
     h7: "Чем больше времени осталось, тем больше звёзд.",
+    // アプリ版の広告まわり
+    cont: "Реклама: +30 с",
+    quit: "К результату",
+    noad: "Не удалось загрузить рекламу",
+    more: "Доп. время ×{n}",
+    privacy: "Политика конфиденциальности",
+    adset: "Настройки рекламы",
   },
   "vi": {
     name: "Tiếng Việt",
@@ -359,6 +436,13 @@ const LANGS = {
     h6: "Kéo vào chỗ trống để xoay cây thông.",
     msg: "Mình đã sửa xong cây thông Noel!",
     h7: "Còn càng nhiều thời gian, bạn càng được nhiều sao.",
+    // アプリ版の広告まわり
+    cont: "Xem quảng cáo: +30 giây",
+    quit: "Xem kết quả",
+    noad: "Không tải được quảng cáo",
+    more: "Thêm giờ ×{n}",
+    privacy: "Chính sách quyền riêng tư",
+    adset: "Cài đặt quảng cáo",
   },
   "tr": {
     name: "Türkçe",
@@ -389,6 +473,13 @@ const LANGS = {
     h6: "Ağacı döndürmek için boş bir yeri sürükle.",
     msg: "Noel ağacını tamir ettim!",
     h7: "Ne kadar çok süre kalırsa o kadar çok yıldız kazanırsın.",
+    // アプリ版の広告まわり
+    cont: "Reklam izle: +30 sn",
+    quit: "Sonucu gör",
+    noad: "Reklam yüklenemedi",
+    more: "Ek süre ×{n}",
+    privacy: "Gizlilik politikası",
+    adset: "Reklam ayarları",
   },
   "th": {
     name: "ไทย",
@@ -419,6 +510,13 @@ const LANGS = {
     h6: "ลากบริเวณที่ว่างเพื่อหมุนต้นไม้",
     msg: "ฉันซ่อมต้นคริสต์มาสเสร็จแล้ว!",
     h7: "ยิ่งเหลือเวลามาก ยิ่งได้ดาวมาก",
+    // アプリ版の広告まわり
+    cont: "ดูโฆษณา +30 วินาที",
+    quit: "ดูผลลัพธ์",
+    noad: "โหลดโฆษณาไม่สำเร็จ",
+    more: "เพิ่มเวลา {n} ครั้ง",
+    privacy: "นโยบายความเป็นส่วนตัว",
+    adset: "ตั้งค่าโฆษณา",
   },
   "ar": {
     name: "العربية",
@@ -450,6 +548,13 @@ const LANGS = {
     h6: "اسحب مساحة فارغة لتدوير الشجرة.",
     msg: "لقد أصلحتُ شجرة عيد الميلاد!",
     h7: "كلما بقي وقت أكثر، حصلت على نجوم أكثر.",
+    // アプリ版の広告まわり
+    cont: "شاهد إعلانًا: ‎+30 ثانية",
+    quit: "عرض النتيجة",
+    noad: "تعذّر تحميل الإعلان",
+    more: "وقت إضافي ×{n}",
+    privacy: "سياسة الخصوصية",
+    adset: "إعدادات الإعلانات",
   },
   "hi": {
     name: "हिन्दी",
@@ -480,6 +585,13 @@ const LANGS = {
     h6: "पेड़ को घुमाने के लिए खाली जगह पर खींचें।",
     msg: "मैंने क्रिसमस ट्री ठीक कर दिया!",
     h7: "जितना ज़्यादा समय बचेगा, उतने ज़्यादा सितारे मिलेंगे।",
+    // アプリ版の広告まわり
+    cont: "विज्ञापन देखें: +30 सेकंड",
+    quit: "नतीजा देखें",
+    noad: "विज्ञापन लोड नहीं हो सका",
+    more: "अतिरिक्त समय ×{n}",
+    privacy: "निजता नीति",
+    adset: "विज्ञापन सेटिंग",
   },
   "bn": {
     name: "বাংলা",
@@ -510,6 +622,13 @@ const LANGS = {
     h6: "গাছ ঘোরাতে ফাঁকা জায়গায় টানুন।",
     msg: "আমি ক্রিসমাস ট্রি সারিয়ে ফেলেছি!",
     h7: "যত বেশি সময় বাকি থাকবে, তত বেশি তারা পাবেন।",
+    // アプリ版の広告まわり
+    cont: "বিজ্ঞাপন দেখুন: +৩০ সেকেন্ড",
+    quit: "ফলাফল দেখুন",
+    noad: "বিজ্ঞাপন লোড করা যায়নি",
+    more: "অতিরিক্ত সময় ×{n}",
+    privacy: "গোপনীয়তা নীতি",
+    adset: "বিজ্ঞাপন সেটিংস",
   },
   "ur": {
     name: "اردو",
@@ -541,6 +660,13 @@ const LANGS = {
     h6: "درخت گھمانے کے لیے خالی جگہ پر گھسیٹیں۔",
     msg: "میں نے کرسمس ٹری ٹھیک کر دیا!",
     h7: "جتنا زیادہ وقت بچے گا، اتنے زیادہ ستارے ملیں گے۔",
+    // アプリ版の広告まわり
+    cont: "اشتہار دیکھیں: ‎+30 سیکنڈ",
+    quit: "نتیجہ دیکھیں",
+    noad: "اشتہار لوڈ نہیں ہو سکا",
+    more: "اضافی وقت ×{n}",
+    privacy: "رازداری کی پالیسی",
+    adset: "اشتہار کی ترتیبات",
   },
   "sw": {
     name: "Kiswahili",
@@ -571,6 +697,13 @@ const LANGS = {
     h6: "Buruta sehemu tupu ili kuzungusha mti.",
     msg: "Nimetengeneza mti wa Krismasi!",
     h7: "Muda mwingi ukibaki, unapata nyota nyingi zaidi.",
+    // アプリ版の広告まわり
+    cont: "Tazama tangazo: +sek 30",
+    quit: "Ona matokeo",
+    noad: "Tangazo halikuweza kupakiwa",
+    more: "Muda wa ziada ×{n}",
+    privacy: "Sera ya faragha",
+    adset: "Mipangilio ya matangazo",
   },
   "ta": {
     name: "தமிழ்",
@@ -601,5 +734,12 @@ const LANGS = {
     h6: "மரத்தைச் சுழற்ற காலியான இடத்தை இழுக்கவும்.",
     msg: "கிறிஸ்துமஸ் மரத்தைச் சரிசெய்துவிட்டேன்!",
     h7: "மீதமுள்ள நேரம் அதிகமானால் அதிக நட்சத்திரங்கள் கிடைக்கும்.",
+    // アプリ版の広告まわり
+    cont: "விளம்பரம் பார்த்து +30 வி.",
+    quit: "முடிவைப் பார்",
+    noad: "விளம்பரத்தை ஏற்ற முடியவில்லை",
+    more: "கூடுதல் நேரம் ×{n}",
+    privacy: "தனியுரிமைக் கொள்கை",
+    adset: "விளம்பர அமைப்புகள்",
   },
 };

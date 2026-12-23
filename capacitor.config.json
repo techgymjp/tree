@@ -1,0 +1,8 @@
+{
+  "appId": "jp.techgym.tree",
+  "appName": "クリスマスツリー大修理",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0b1526"
+  }
+}
