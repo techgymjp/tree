@@ -1,5 +1,6 @@
 import * as THREE from './vendor/three.module.min.js';
-import { createTree, bulbParts, glowTexture, surface, radius, TOP, BASE } from './tree3d.js';
+import { createTree, bulbParts, glowTexture, nightEnvironment, surface, radius, TOP, BASE } from './tree3d.js?v=2';
+import { createPlace } from './scenes.js?v=2';
 
 const $ = id => document.getElementById(id);
 // スマホは描画を軽くする(降雪なし・解像度を抑える)。PC操作の説明も出さない。
@@ -41,16 +42,16 @@ function setLang(c) {
 const plainTitle = () => L.title.replace('\n', /^(ja|zh)/.test(lang) ? '' : ' ');
 
 /* ---------- ステージ ---------- */
-// s: 各電飾の電球数 / t: 制限秒 / pin: 固定 / ice: 凍結 / sq: リスの出現間隔(秒)
+// s: 各電飾の電球数 / t: 制限秒 / free: 空きフックの数 / min: 解くのに要る手数の目安 / pin: 固定 / ice: 凍結 / sq: リスの出現間隔(秒)
 const STAGES = [
-  { s: [3, 3], t: 45 },
-  { s: [3, 3, 3], t: 60 },
-  { s: [3, 4, 3], t: 80, pin: 1 },
-  { s: [4, 4, 3], t: 100, ice: 2 },
-  { s: [4, 4, 4], t: 130, pin: 1, ice: 2, sq: 18 },
-  { s: [4, 4, 4, 3], t: 160, pin: 2, ice: 2, sq: 16 },
-  { s: [4, 4, 4, 4], t: 200, pin: 2, ice: 3, sq: 15 },
-  { s: [5, 4, 4, 4, 4], t: 270, pin: 3, ice: 3, sq: 14 },
+  { s: [4, 4, 3], t: 60, free: 5, pin: 2, min: 4 },
+  { s: [4, 4, 4], t: 70, free: 5, pin: 3, ice: 1, min: 5 },
+  { s: [4, 4, 4, 4], t: 90, free: 5, pin: 4, ice: 2, sq: 18, min: 7 },
+  { s: [5, 5, 4, 4], t: 105, free: 4, pin: 5, ice: 3, sq: 15, min: 8 },
+  { s: [5, 5, 5, 4], t: 120, free: 4, pin: 5, ice: 3, sq: 13, min: 9 },
+  { s: [5, 5, 5, 5], t: 130, free: 3, pin: 6, ice: 4, sq: 12, min: 11 },
+  { s: [5, 5, 4, 4, 4], t: 145, free: 3, pin: 6, ice: 4, sq: 11, min: 13 },
+  { s: [5, 5, 5, 4, 4], t: 160, free: 3, pin: 7, ice: 5, sq: 10, min: 15 },
 ];
 const COLORS = ['#ff3b4e', '#ffc21f', '#35b6ff', '#ff78d2', '#a970ff'];
 const rnd = n => Math.floor(Math.random() * n);
@@ -81,7 +82,7 @@ function solvedLayout(hooks, sizes) {
     for (const n of sizes) {
       let h = shuffle([...free])[0]; const chain = [h]; free.delete(h);
       while (chain.length < n) {
-        const next = shuffle([...free]).find(k => Math.hypot(k.x - h.x, k.y - h.y) < 1.9
+        const next = shuffle([...free]).find(k => Math.hypot(k.x - h.x, k.y - h.y) < 2.5
           && !segs.some(([a, b]) => a !== h && b !== h && crossPoint(a, b, h, k))
           && !hooks.some(o => o !== h && o !== k && distSeg(o, h, k) < .2));
         if (!next) break;
@@ -104,20 +105,50 @@ function crossings(g) {
   }
   return { hits, bad };
 }
+// 目先の交差がいちばん減る手を選び続けたときの手数。難しさの物差しに使う
+function countMoves(g, cap) {
+  const save = g.nodes.map(n => n.hook), score = () => { const c = crossings(g); return c.hits.length + c.bad.size * .4; };
+  let s = score(), m = 0;
+  while (s > 0 && m < cap) {
+    let best = null, bs = 1e9;
+    const at = new Map(g.nodes.map(n => [n.hook, n]));
+    for (const n of g.nodes) if (!n.pin) for (const h of g.hooks) {
+      const o = at.get(h), f = n.hook; if (h === f || (o && o.pin)) continue;
+      n.hook = h; if (o) o.hook = f;
+      const v = score() + Math.random() * .3; if (v < bs) { bs = v; best = [n, h, o]; }
+      n.hook = f; if (o) o.hook = h;
+    }
+    const [n, h, o] = best; if (o) o.hook = n.hook; n.hook = h; s = score(); m++;
+  }
+  g.nodes.forEach((n, i) => n.hook = save[i]);
+  return m;
+}
+// 3回試し解きして、最短でも目安の手数がかかり、行き詰まりすぎない盤面が出るまで作り直す(時間切れなら最も近いもの)
 function build(cfg) {
-  const hooks = makeHooks(), g = { cfg, hooks, left: cfg.t, used: 0, over: false, sq: null, sqAt: cfg.sq || 0 };
-  g.strings = solvedLayout(hooks, cfg.s).map((c, s) => c.map(h => ({ s, home: h, hook: h, ice: 0, pin: false })));
+  const end = performance.now() + 700, cap = cfg.min * 3; let best = null, bm = -99;
+  do {
+    const g = makeBoard(cfg); let lo = 99;
+    for (let k = 0; k < 3 && lo > bm; k++) lo = Math.min(lo, countMoves(g, cap));
+    const v = lo >= cap ? -1 : Math.min(lo, cfg.min); if (v > bm) { bm = v; best = g; }
+  } while (bm < cfg.min && performance.now() < end);
+  best.moves = bm; return best;
+}
+function makeBoard(cfg) {
+  const all = makeHooks(), chains = solvedLayout(all, cfg.s), used = chains.flat();
+  const hooks = [...used, ...shuffle(all.filter(h => !used.includes(h))).slice(0, cfg.free)], g = { cfg, hooks, left: cfg.t, used: 0, over: false, sq: null, sqAt: cfg.sq || 0 };
+  g.strings = chains.map((c, s) => c.map(h => ({ s, home: h, hook: h, ice: 0, pin: false })));
   g.nodes = g.strings.flat();
   const mix = shuffle([...g.nodes]);
-  for (let i = 0; i < (cfg.pin || 0); i++) mix.pop().pin = true;
+  // 固定の電球は各電飾に散らし、電飾を端へ丸めて逃がす解き方を防ぐ
+  for (let i = 0; i < (cfg.pin || 0); i++) { const s = g.strings[i % g.strings.length], n = i < g.strings.length ? s[0] : s[s.length - 1]; n.pin = true; mix.splice(mix.indexOf(n), 1); }
   // 十分に絡まるまで混ぜる
-  const min = g.nodes.length * .75;
+  const min = g.nodes.length * 1.3;
   let best = -1, keep;
   for (let i = 0; i < 400; i++) {
     const spots = shuffle(hooks.filter(h => !g.nodes.some(n => n.pin && n.hook === h)));
     mix.forEach((n, k) => n.hook = spots[k]);
     const { hits, bad } = crossings(g), score = hits.length + bad.size * 3;
-    if (score > best && score < g.nodes.length * 1.6 + cfg.s.length * 3) { best = score; keep = mix.map(n => n.hook); }
+    if (score > best && score < g.nodes.length * 2.2 + cfg.s.length * 3) { best = score; keep = mix.map(n => n.hook); }
     if (bad.size === cfg.s.length && hits.length >= min && score === best) break;
   }
   mix.forEach((n, k) => n.hook = keep[k]);
@@ -129,25 +160,38 @@ function build(cfg) {
    ツリーは重いので、向きが変わらない間は一度描いた絵(baked)を使い回し、電飾だけを描き直す。 */
 const bg = $('bg'), baked = $('baked'), glc = $('gl'), snowC = $('snow');
 const renderer = new THREE.WebGLRenderer({ canvas: glc, alpha: true, antialias: true, powerPreference: 'high-performance' });
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
 renderer.autoClear = false; renderer.setClearColor(0, 0);
 const bake2d = baked.getContext('2d');
 const camera = new THREE.PerspectiveCamera(26, 1, 5, 120);
 const treeScene = new THREE.Scene(), cordScene = new THREE.Scene(), cordRoot = new THREE.Group();
 const tree = createTree(MOBILE);
 treeScene.add(tree.root, ...tree.lights);
-const cl = new THREE.DirectionalLight('#fff', 2.4); cl.position.set(-4, 7, 9);
-cordScene.add(cordRoot, new THREE.HemisphereLight('#fff', '#8a8a8a', 1.6), cl);
+const cl = new THREE.DirectionalLight('#fff', 1.7); cl.position.set(-4, 7, 9);
+cordScene.add(cordRoot, new THREE.HemisphereLight('#fff', '#8a8a8a', .9), cl);
+const nightEnv = nightEnvironment(renderer);
+treeScene.environment = cordScene.environment = nightEnv; treeScene.environmentIntensity = 1.1;
+const decorate = (...a) => { tree.decorate(...a); treeDirty = treeShadow = true; };
+let treeShadow = true, place = null, placeId = -1;
+function setPlace(i) { // 背景の場所を切り替える
+  if (i === placeId) return;
+  if (place) place.dispose();
+  place = createPlace(placeId = i, nightEnv); place.fresh = true;
+  tree.setPlace(place.tint, place.indoor); treeDirty = true;
+  snowC.hidden = place.indoor;
+}
 let yaw = 0, autoSpin = false, treeDirty = true, cordDirty = true;
 const setYaw = v => { yaw = v; tree.root.rotation.y = cordRoot.rotation.y = v; treeDirty = true; };
 
 const parts = bulbParts(), glowTex = glowTexture();
 const mats = {
-  cap: new THREE.MeshLambertMaterial({ color: '#27443a' }),
-  gold: new THREE.MeshStandardMaterial({ color: '#ffc62b', metalness: .4, roughness: .3, emissive: '#7a4c00' }),
-  ice: new THREE.MeshStandardMaterial({ color: '#c9f3ff', transparent: true, opacity: .62, roughness: .1, flatShading: true, emissive: '#2a6a80', emissiveIntensity: .5 }),
-  hook: new THREE.MeshBasicMaterial({ color: '#f3fff6', transparent: true, opacity: .75 }),
+  cap: new THREE.MeshStandardMaterial({ color: '#12301f', roughness: .42 }),
+  gold: new THREE.MeshStandardMaterial({ color: '#ffc62b', metalness: .8, roughness: .22, emissive: '#5a3600' }),
+  ice: new THREE.MeshStandardMaterial({ color: '#c9f3ff', transparent: true, opacity: .48, roughness: .1, flatShading: true, emissive: '#2a6a80', emissiveIntensity: .5 }),
+  hook: new THREE.MeshBasicMaterial({ toneMapped: false, color: '#f3fff6', transparent: true, opacity: .75 }),
   aim: new THREE.MeshBasicMaterial({ color: '#fff', transparent: true, opacity: .95 }),
-  cross: new THREE.SpriteMaterial({ map: crossTexture(), depthTest: false, transparent: true }),
+  cross: new THREE.SpriteMaterial({ map: crossTexture(), depthTest: false, transparent: true, toneMapped: false }),
 };
 function crossTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
@@ -156,7 +200,7 @@ function crossTexture() {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 const hookGeo = new THREE.TorusGeometry(.085, .024, 6, 16), miniGeo = new THREE.SphereGeometry(.062, 8, 6), aimGeo = new THREE.TorusGeometry(.3, .035, 6, 28);
-const SEG = 14, RAD = 6; // コードの分割数
+const SEG = 26, RAD = 5; // コードの分割数(2本の線をより合わせる)
 let V3 = null; // 盤面に対応する3D部品
 
 function clearView() {
@@ -171,15 +215,17 @@ function buildView() {
   G.strings.forEach((s, i) => {
     const color = new THREE.Color(COLORS[i]), nSeg = s.length - 1;
     const own = o => { o.userData.own = true; cordRoot.add(o); return o; };
-    const geo = new THREE.BufferGeometry(), count = nSeg * (SEG + 1) * RAD, idx = [];
+    const geo = new THREE.BufferGeometry(), count = nSeg * 2 * (SEG + 1) * RAD, idx = [], cc = [], dark = new THREE.Color('#0d2a18');
     geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(count * 3), 3)); geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
-    for (let k = 0; k < nSeg; k++) for (let a = 0; a < SEG; a++) for (let r = 0; r < RAD; r++) { const o = (k * (SEG + 1) + a) * RAD, q = (r + 1) % RAD; idx.push(o + r, o + q, o + RAD + r, o + q, o + RAD + q, o + RAD + r); }
+    for (let k = 0; k < nSeg * 2; k++) for (let a = 0; a <= SEG; a++) for (let q = 0; q < RAD; q++) { const c = k % 2 ? dark : color; cc.push(c.r, c.g, c.b); }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(cc, 3));
+    for (let k = 0; k < nSeg * 2; k++) for (let a = 0; a < SEG; a++) for (let r = 0; r < RAD; r++) { const o = (k * (SEG + 1) + a) * RAD, q = (r + 1) % RAD; idx.push(o + r, o + q, o + RAD + r, o + q, o + RAD + q, o + RAD + r); }
     geo.setIndex(idx);
-    const cord = own(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: color.clone().multiplyScalar(.55) }))); cord.frustumCulled = false;
+    const cord = own(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .45 }))); cord.frustumCulled = false;
     const mini = own(new THREE.InstancedMesh(miniGeo, new THREE.MeshLambertMaterial({ color }), nSeg * 4)); mini.frustumCulled = false; mini.userData.own = false;
     const gp = new THREE.BufferGeometry(); gp.setAttribute('position', new THREE.BufferAttribute(new Float32Array((nSeg * 4) * 3), 3));
-    const glow = own(new THREE.Points(gp, new THREE.PointsMaterial({ map: glowTex, color, size: .5, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }))); glow.frustumCulled = false;
-    const glass = new THREE.MeshStandardMaterial({ color, roughness: .18, emissive: color, emissiveIntensity: 0 });
+    const glow = own(new THREE.Points(gp, new THREE.PointsMaterial({ map: glowTex, color, size: 1.5, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }))); glow.frustumCulled = false;
+    const glass = new THREE.MeshPhysicalMaterial({ color, roughness: .22, clearcoat: 1, clearcoatRoughness: .05, emissive: color, emissiveIntensity: 0 });
     for (const n of s) {
       n.g = new THREE.Group(); cordRoot.add(n.g);
       const b = new THREE.Mesh(parts.glass, glass), c = new THREE.Mesh(parts.cap, mats.cap);
@@ -206,9 +252,10 @@ function updateCord(i) {
       return new THREE.Vector3(x, y, Math.max(z, 0) * e + (a.z + (b.z - a.z) * t) * (1 - e));
     };
     for (let q = 0; q <= SEG; q++) pts.push(at(q / SEG));
-    for (let q = 0; q <= SEG; q++) {
+    for (const strand of [0, Math.PI]) for (let q = 0; q <= SEG; q++) {
       T1.subVectors(pts[Math.min(SEG, q + 1)], pts[Math.max(0, q - 1)]).normalize(); T2.set(0, 0, 1).cross(T1).normalize(); T3.crossVectors(T1, T2);
-      for (let r = 0; r < RAD; r++) { const w = r / RAD * 6.283, c = Math.cos(w), d = Math.sin(w), nx = T2.x * c + T3.x * d, ny = T2.y * c + T3.y * d, nz = T2.z * c + T3.z * d; P.setXYZ(o, pts[q].x + nx * .042, pts[q].y + ny * .042, pts[q].z + nz * .042); N.setXYZ(o++, nx, ny, nz); }
+      const tw = q * .75 + strand, ox = Math.cos(tw) * .03, oy = Math.sin(tw) * .03, p = pts[q];
+      for (let r = 0; r < RAD; r++) { const w = r / RAD * 6.283, c = Math.cos(w), d = Math.sin(w), nx = T2.x * c + T3.x * d, ny = T2.y * c + T3.y * d, nz = T2.z * c + T3.z * d; P.setXYZ(o, p.x + T2.x * ox + T3.x * oy + nx * .034, p.y + T2.y * ox + T3.y * oy + ny * .034, p.z + T2.z * ox + T3.z * oy + nz * .034); N.setXYZ(o++, nx, ny, nz); }
     }
     for (let q = 1; q <= 4; q++) { const p = at(q / 5); p.y -= .04; p.z += .05; v.mini.setMatrixAt(m, MM.makeTranslation(p.x, p.y, p.z)); gp.setXYZ(m++, p.x, p.y, p.z + .04); }
   }
@@ -216,7 +263,7 @@ function updateCord(i) {
 }
 function paintLit() {
   V3.strings.forEach((v, i) => {
-    v.glass.emissiveIntensity = v.lit ? .85 : 0; v.glass.color.copy(v.color).multiplyScalar(v.lit ? 1 : .42);
+    v.glass.emissiveIntensity = v.lit ? 1.5 : 0; v.glass.color.copy(v.color).multiplyScalar(v.lit ? 1 : .6);
     v.mini.material.color.copy(v.color).lerp(new THREE.Color('#fff'), v.lit ? .55 : 0).multiplyScalar(v.lit ? 1.6 : .6);
     v.glow.visible = v.lit; G.strings[i].forEach(n => n.halo.visible = v.lit);
   });
@@ -244,7 +291,7 @@ function layout() {
   if (renderer.getPixelRatio() !== dpr || glc.clientWidth !== W || glc.clientHeight !== H) { renderer.setPixelRatio(dpr); renderer.setSize(W, H); }
   unit = Math.max(8, Math.min((r - l) / 6.3, (b - t) / 9.7));
   const d = H / 2 / Math.tan(camera.fov * Math.PI / 360) / unit;
-  camera.aspect = W / H; camera.position.set(0, 4.5 + d * .1, d); camera.lookAt(0, 4.5, 0); camera.near = d - 8; camera.far = d + 12;
+  camera.aspect = W / H; camera.position.set(0, 4.5 + d * .055, d); camera.lookAt(0, 4.5, 0); camera.near = d - 8; camera.far = d + 12;
   camera.setViewOffset(W, H, W / 2 - (l + r) / 2, H / 2 - (t + b) / 2, W, H); camera.updateMatrixWorld();
   drawBG(dpr); treeDirty = true; placeSq();
 }
@@ -252,40 +299,22 @@ function drawBG(DPR) {
   const W = bg.width = Math.round(innerWidth * DPR), H = bg.height = Math.round(innerHeight * DPR), c = bg.getContext('2d');
   bg.style.width = innerWidth + 'px'; bg.style.height = innerHeight + 'px';
   const f = toScreen(new THREE.Vector3(0, 0, 0)), base = f.y * DPR - unit * DPR * .15;
-  let g = c.createLinearGradient(0, 0, 0, base);
-  g.addColorStop(0, '#0f3d4a'); g.addColorStop(1, '#3d8088');
-  c.fillStyle = g; c.fillRect(0, 0, W, H);
-  let seed = 7; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  c.fillStyle = '#e8f6f3';
-  for (let i = 0; i < 90; i++) { c.globalAlpha = .25 + r() * .5; c.beginPath(); c.arc(r() * W, r() * base, (.7 + r() * 1.5) * DPR, 0, 7); c.fill(); }
-  c.globalAlpha = 1;
-  // 遠くの丘
-  c.fillStyle = '#5c9a9e'; c.beginPath(); c.moveTo(0, base);
-  c.quadraticCurveTo(W * .2, base - 120 * DPR, W * .5, base - 40 * DPR); c.quadraticCurveTo(W * .8, base - 150 * DPR, W, base - 50 * DPR); c.lineTo(W, base); c.fill();
-  // 町並み
-  const u = Math.min(46 * DPR, W / 9), walls = ['#23505a', '#2d5d63', '#1d4650'];
-  for (let x = -u * .4, i = 0; x < W; i++) {
-    const w = u * (1 + r() * .6), h = u * (1 + r() * 1.1), y = base - h + 6 * DPR;
-    c.fillStyle = walls[i % 3]; c.fillRect(x, y, w, h);
-    c.beginPath(); c.moveTo(x - 4 * DPR, y); c.lineTo(x + w / 2, y - u * .55); c.lineTo(x + w + 4 * DPR, y); c.fill();
-    c.strokeStyle = '#eef8f5'; c.lineWidth = 5 * DPR; c.lineCap = c.lineJoin = 'round';
-    c.beginPath(); c.moveTo(x - 3 * DPR, y); c.lineTo(x + w / 2, y - u * .55); c.lineTo(x + w + 3 * DPR, y); c.stroke();
-    const k = w * .22;
-    for (let yy = y + k * .6; yy < base - k * 1.5; yy += k * 1.8) for (const px of [.2, .58]) {
-      c.fillStyle = r() < .6 ? '#ffd98a' : '#163842'; c.fillRect(x + w * px, yy, k, k * 1.1);
-    }
-    x += w + u * .12;
-  }
-  // 雪の地面
-  c.fillStyle = '#cfe6e6'; c.beginPath(); c.moveTo(0, base - 8 * DPR); c.quadraticCurveTo(W / 2, base - 34 * DPR, W, base - 4 * DPR); c.lineTo(W, H); c.lineTo(0, H); c.fill();
-  c.fillStyle = '#f4faf8'; c.beginPath(); c.moveTo(0, base + 22 * DPR); c.quadraticCurveTo(W / 2, base - 10 * DPR, W, base + 26 * DPR); c.lineTo(W, H); c.lineTo(0, H); c.fill();
-  const u2 = unit * DPR; c.save(); c.translate(f.x * DPR, f.y * DPR); c.scale(1, .2);
-  const sh = c.createRadialGradient(0, 0, 0, 0, 0, u2 * 3); sh.addColorStop(0, 'rgba(22,62,72,.75)'); sh.addColorStop(1, 'rgba(22,62,72,0)'); c.fillStyle = sh; c.beginPath(); c.arc(0, 0, u2 * 3, 0, 7); c.fill(); c.restore();
+  // 3Dの場所を一度だけ描き、写真のように奥をぼかして背景にする
+  const cam = camera.clone(); cam.near = 2; cam.far = 260; cam.updateProjectionMatrix();
+  renderer.shadowMap.needsUpdate = place.fresh; place.fresh = false;
+  renderer.clear(); renderer.render(place.scene, cam);
+  const u = unit * DPR, copy = (w, h, src) => { const o = document.createElement('canvas'); o.width = Math.max(1, Math.round(w)); o.height = Math.max(1, Math.round(h)); const x = o.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, o.width, o.height); return o; };
+  const sharp = copy(W, H, glc), k = Math.max(1, u / 34), soft = copy(W / k, H / k, copy(W / Math.sqrt(k), H / Math.sqrt(k), sharp));
+  c.imageSmoothingQuality = 'high'; c.drawImage(soft, 0, 0, W, H);
+  const m = sharp.getContext('2d'), gm = m.createLinearGradient(0, base - u * 1.6, 0, base); gm.addColorStop(0, 'rgba(0,0,0,0)'); gm.addColorStop(1, '#000'); m.globalCompositeOperation = 'destination-in'; m.fillStyle = gm; m.fillRect(0, 0, W, H); c.drawImage(sharp, 0, 0);
+  const v = c.createRadialGradient(W / 2, H * .5, Math.min(W, H) * .4, W / 2, H * .5, Math.hypot(W, H) * .58); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.5)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+  renderer.setClearColor(0, 0); renderer.clear(); // 場所の背景色を残さない
 }
 let still = 0, onBake = false;
 function render() {
   const free = screen === 'title' || screen === 'result' || (G && G.over); // 眺めるとき:奥行きどおりに重ねる
   if (treeDirty) {
+    if (treeShadow) { renderer.shadowMap.needsUpdate = true; treeShadow = false; }
     renderer.clear(); renderer.render(treeScene, camera);
     if (!free && still++ > 2) { // 向きが止まったら絵として保存
       if (baked.width !== glc.width || baked.height !== glc.height) { baked.width = glc.width; baked.height = glc.height; baked.style.width = innerWidth + 'px'; baked.style.height = innerHeight + 'px'; }
@@ -307,10 +336,10 @@ const label = () => idx < STAGES.length ? L.stage.replace('{n}', idx + 1) + ' ' 
 function begin(i, keep) {
   if (!keep) streak = 0;
   idx = i;
-  let cfg = STAGES[i];
-  if (!cfg) { const b = STAGES[4 + rnd(4)]; cfg = { ...b, t: Math.round(b.t * Math.max(.45, .85 - streak * .04)) }; }
+  let cfg = STAGES[i], spot = i;
+  if (!cfg) { spot = 4 + rnd(4); const b = STAGES[spot]; cfg = { ...b, t: Math.round(b.t * Math.max(.45, .85 - streak * .04)) }; }
   removeSq(); drag = null; autoSpin = false;
-  G = build(cfg); setYaw(0); buildView();
+  G = build(cfg); setPlace(spot); setYaw(0); buildView();
   G.nodes.forEach((n, k) => { n.t = n.hook.p; });
   $('stname').textContent = label();
   show('hud'); layout(); check(true); G.strings.forEach((_, k) => updateCord(k)); tickClock(true);
@@ -322,10 +351,13 @@ function check(first) {
   V3.strings.forEach((v, i) => { const l = !bad.has(i); if (l && !v.lit) lit = true; v.lit = l; on += l; });
   paintLit(); showCrosses(hits);
   const p = on / V3.strings.length;
-  if (first || p !== G.p) { G.p = p; tree.decorate(p * .8, false); treeDirty = true; still = 3; }
+  const key = V3.strings.map(v => +v.lit).join('');
+  if (first || key !== G.key) { G.p = p; G.key = key; decorate(p * .8, false, litSpots()); still = 3; }
   if (lit && !first) Sound.play('lit');
   if (!bad.size) win();
 }
+// 点灯中の電飾ごとの中心位置(枝葉を照らす光に使う)
+const litSpots = () => V3.strings.flatMap((v, i) => { if (!v.lit) return []; const s = G.strings[i], x = s.reduce((a, n) => a + n.hook.x, 0) / s.length, y = s.reduce((a, n) => a + n.hook.y, 0) / s.length; return [{ color: v.color, x, y, z: surface(x, y).z }]; });
 function moveTo(n, h) { // 置いた先に電球があれば入れ替える
   const o = G.nodes.find(k => k.hook === h && k !== n);
   if (o) { o.hook = n.hook; o.t = o.hook.p; moving.add(o); }
@@ -379,7 +411,7 @@ function frame(now) {
   // 眺めている間のスマホは約30fpsに抑える
   if (MOBILE && (autoSpin) && now - acc < 30) return;
   acc = now;
-  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  const dt = Math.max(0, Math.min(.1, (now - last) / 1000)); last = now;
   if (playing()) {
     G.left -= dt; G.used += dt; tickClock();
     if (G.cfg.sq) {
@@ -401,7 +433,7 @@ function frame(now) {
     if (MOBILE && yaw > 6.283) { setYaw(0); autoSpin = false; } // スマホは1周で止めて負荷と電池を抑える
   }
   if (treeDirty || cordDirty) render();
-  if (snowing) drawSnow(dt);
+  if (snowing && !place.indoor) drawSnow(dt);
 }
 
 function win() {
@@ -410,9 +442,10 @@ function win() {
   const g = G, q = G.left / G.cfg.t, n = q > .5 ? 3 : q > .25 ? 2 : 1;
   if (idx < STAGES.length) { store.d.stars[idx] = Math.max(store.d.stars[idx] || 0, n); store.save(); }
   Sound.stopMusic();
+  const lights = litSpots();
   setTimeout(() => { // 残りの飾りと星が付いて完成
     if (G !== g) return;
-    tree.decorate(1, true); treeDirty = true; Sound.play('clear'); burst();
+    decorate(1, true, lights); Sound.play('clear'); burst();
     cordRoot.children.forEach(o => { if (o.geometry === hookGeo) o.visible = false; });
     if (!CALM) autoSpin = true;
   }, 450);
@@ -462,7 +495,7 @@ function show(s) {
 }
 function goTitle() {
   removeSq(); clearView(); moving.clear(); G = null;
-  tree.decorate(1, true); show('title'); setYaw(yaw); layout(); autoSpin = !CALM && !MOBILE; // スマホは止めておき、ドラッグで回せる
+  setPlace(7); decorate(1, true); show('title'); setYaw(yaw); layout(); autoSpin = !CALM && !MOBILE; // スマホは止めておき、ドラッグで回せる
 }
 function goStages() {
   removeSq(); drag = null; autoSpin = false; Sound.music('silent'); if (G) G.over = true;
@@ -573,11 +606,13 @@ addEventListener('keydown', e => {
 });
 $('play').onclick = goStages;
 $('howb').onclick = () => { autoSpin = false; show('how'); };
-$('list').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) begin(+b.dataset.i); };
-document.querySelectorAll('[data-go]').forEach(b => b.onclick = goTitle);
-document.querySelectorAll('.again').forEach(b => b.onclick = () => begin(idx));
+// 背景づくりの間、固まって見えないよう幕を出す
+function enter(i, keep) { $('wait').hidden = false; $('wait').textContent = i < STAGES.length ? L.places.split('|')[i] : L.endless; requestAnimationFrame(() => setTimeout(() => { begin(i, keep); render(); last = performance.now(); $('wait').hidden = true; }, 20)); }
+$('list').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) enter(+b.dataset.i); };
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { if (placeId === 7) return goTitle(); $('wait').textContent = ''; $('wait').hidden = false; requestAnimationFrame(() => setTimeout(() => { goTitle(); $('wait').hidden = true; }, 20)); });
+document.querySelectorAll('.again').forEach(b => b.onclick = () => enter(idx));
 document.querySelectorAll('.tostages').forEach(b => b.onclick = goStages);
-$('next').onclick = () => { if (idx < STAGES.length) begin(idx + 1); else { streak++; begin(idx, true); } };
+$('next').onclick = () => { if (idx < STAGES.length) enter(idx + 1); else { streak++; enter(idx, true); } };
 $('pauseb').onclick = pause;
 $('resume').onclick = resume;
 $('hintb').onclick = hint;
@@ -598,4 +633,4 @@ Sound.load(p => $('load').style.transform = `scaleX(${p})`).catch(() => {}).then
   ready = true; $('play').disabled = false; $('playtxt').textContent = L.play;
 });
 // 自動テスト用(#test を付けたときだけ)
-if (location.hash === '#test') window.game = { get G() { return G; }, get screen() { return screen; }, begin, toScreen, crossings, STAGES, spawnSq, build, renderer };
+if (location.hash === '#test') window.game = { get G() { return G; }, get screen() { return screen; }, begin, setPlace, layout, toScreen, get place() { return place; }, camera, THREE, crossings, STAGES, spawnSq, build, renderer };
