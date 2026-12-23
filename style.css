@@ -51,13 +51,14 @@ dt{font-weight:700}
 #hud{pointer-events:none}
 #hud button{pointer-events:auto}
 .top{position:fixed;inset:0 0 auto;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 0}
+@media(max-width:379px){.top{gap:8px;padding-inline:10px}#hud #stname{font-size:14px;padding-inline:10px}#hud #clock{font-size:24px;padding-inline:11px}}
 .ico{width:48px;padding:0;display:grid;place-items:center;flex:none}
 .ico svg{width:26px;stroke-width:4}
-#stname{font-weight:700;line-height:1.25;background:#0b1526;border-radius:12px;padding:6px 12px;word-break:keep-all;overflow-wrap:anywhere}
+#stname{min-width:0;font-weight:700;line-height:1.25;background:#0b1526;border-radius:12px;padding:6px 12px;word-break:keep-all;overflow-wrap:anywhere}
 #stname span{display:inline-block}
 #gain{position:absolute;top:100%;inset-inline-end:14px;margin-top:6px;padding:2px 12px;border-radius:12px;background:#ffdf5c;color:#3a1d08;font-size:18px;font-weight:900;white-space:nowrap;opacity:0;transition:opacity .2s}
 #gain.on{opacity:1}
-#clock{margin-inline-start:auto;font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;background:#0b1526;border-radius:12px;padding:2px 14px}
+#clock{flex:none;margin-inline-start:auto;font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;background:#0b1526;border-radius:12px;padding:2px 14px}
 #clock.low{background:#b81a31}
 #hintb{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;translate:-50%}
 #hintb:disabled{opacity:.5}
