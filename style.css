@@ -60,7 +60,7 @@ dt{font-weight:700}
 #gain.on{opacity:1}
 #clock{flex:none;margin-inline-start:auto;font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;background:#0b1526;border-radius:12px;padding:2px 14px}
 #clock.low{background:#b81a31}
-#hintb{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;translate:-50%}
+#hintb{position:fixed;width:max-content;white-space:nowrap;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;translate:-50%}
 #hintb:disabled{opacity:.5}
 #rst{font-weight:700}
 #stars{display:flex;justify-content:center;gap:6px}
