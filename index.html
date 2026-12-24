@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -32,7 +32,8 @@
   <h1 id="ttl" data-t="title"></h1>
   <div class="grow"></div>
   <div class="btns"><button id="play" class="main" disabled><span id="load"></span><b id="playtxt"></b></button><button id="howb" data-t="how"></button></div>
-  <p id="appfoot" hidden><a id="privacy" target="_blank" rel="noopener" data-t="privacy"></a><button id="adset" data-t="adset" hidden></button><span id="ver" dir="ltr"></span></p>
+  <p id="gplay" class="foot"><a href="https://play.google.com/store/apps/details?id=jp.techgym.tree" target="_blank" rel="noopener" data-t="gplay"></a></p><!-- @web-only -->
+  <p id="appfoot" class="foot" hidden><a id="privacy" target="_blank" rel="noopener" data-t="privacy"></a><button id="adset" data-t="adset" hidden></button><span id="ver" dir="ltr"></span></p>
 </section>
 
 <section id="stages" class="screen dim" hidden>
@@ -62,7 +63,7 @@
 </section>
 <div id="wait" hidden></div>
 <div id="toast" role="status"></div>
-<script src="i18n.js?v=5"></script>
+<script src="i18n.js?v=6"></script>
 <script src="audio.js?v=2"></script>
 <script src="ads-config.js"></script>
 <script src="build-info.js"></script>

@@ -4,6 +4,8 @@
 
 公開URL: https://techgymjp.github.io/tree/ (GitHub Pages、`main` ブランチのルート)
 
+Android 版: https://play.google.com/store/apps/details?id=jp.techgym.tree
+
 - 全8ステージ+エンドレス、20言語対応
 - ビルド不要の静的サイト。`python3 -m http.server` などで配信すれば動きます
 

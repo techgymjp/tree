@@ -21,10 +21,10 @@ const version = process.env.VERSION_CODE
   : 'dev';
 fs.writeFileSync(path.join(out, 'build-info.js'), `// ビルド時に生成\nwindow.APP_VERSION = '${version}';\n`);
 
-// アプリに入れるときは、Web 版だけの行(テスト用の window.game、SNS 用のタグ)を取り除く
+// アプリに入れるときは、Web 版だけの行(テスト用の window.game、SNS 用のタグ、Google Play へのリンク)を取り除く
 const app = process.argv.includes('--app');
 if (app) {
-  for (const [file, re] of [['game.js', /@web-only/], ['index.html', /<meta (property="og:|name="twitter:)/]]) {
+  for (const [file, re] of [['game.js', /@web-only/], ['index.html', /<meta (property="og:|name="twitter:)|@web-only/]]) {
     const f = path.join(out, file), lines = fs.readFileSync(f, 'utf8').split('\n'), kept = lines.filter((l) => !re.test(l));
     if (kept.length === lines.length) throw new Error(`${file} に Web 版だけの行が見つかりません`);
     fs.writeFileSync(f, kept.join('\n'));

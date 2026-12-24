@@ -93,8 +93,8 @@ dt{font-weight:700}
 }
 @media(prefers-reduced-motion:reduce){#sq,#stars svg.on{animation:none!important}#burst{display:none}}
 #wait{position:fixed;inset:0;display:grid;place-items:center;background:#0b1526;font-size:28px;font-weight:900;z-index:9}
-#appfoot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 16px;margin-top:12px;font-size:13px;text-shadow:0 1px 3px #000}
-#appfoot a,#appfoot button{color:inherit;min-height:44px;display:flex;align-items:center;padding:0 4px;background:none;box-shadow:none;font-weight:500;text-decoration:underline;text-underline-offset:3px}
-#appfoot [hidden]{display:none}
+.foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 16px;margin-top:12px;font-size:13px;text-shadow:0 1px 3px #000}
+.foot a,.foot button{color:inherit;min-height:44px;display:flex;align-items:center;padding:0 4px;background:none;box-shadow:none;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.foot [hidden]{display:none}
 #contb{position:relative;overflow:hidden}
 #contb i{position:absolute;inset:auto 0 0;height:6px;background:#ffdf5c;transform-origin:left;animation:drain 8s linear forwards}
