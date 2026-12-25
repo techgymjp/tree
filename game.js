@@ -579,8 +579,8 @@ async function withAd(next) {
 Ads.onSpace = () => { if (screen === 'title' || screen === 'result') layout(); };
 
 async function share() {
-  const r = result, more = r.more ? ' (' + r.more + ')' : '', text = r.n ? `${L.msg} ${r.label} ${'★'.repeat(r.n)}${'☆'.repeat(3 - r.n)} ${r.time}${more}` : `${plainTitle()} ${r.label}${more}`;
-  const url = 'https://techgym.jp/column/claude-code-game-tree/';
+  const r = result, more = r.more ? ' (' + r.more + ')' : '', text = (r.n ? `${L.msg} ${r.label} ${'★'.repeat(r.n)}${'☆'.repeat(3 - r.n)} ${r.time}${more}` : `${plainTitle()} ${r.label}${more}`) + ' #techgym';
+  const url = 'https://techgymjp.github.io/tree/';
   if (plugin('Share')) { try { await plugin('Share').share({ title: plainTitle(), text, url }); } catch (e) {} return; } // 閉じただけでも例外になる
   if (navigator.share && MOBILE) {
     try { await navigator.share({ title: plainTitle(), text, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
